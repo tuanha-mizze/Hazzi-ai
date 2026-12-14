@@ -1,0 +1,33 @@
+name: Deploy to Supabase
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "supabase/**"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: emjjvfifaukgrkldthkw
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Link project
+        run: supabase link --project-ref "$PROJECT_REF"
+
+      - name: Push database schema
+        run: supabase db push
+
+      - name: Deploy the webhook function
+        run: supabase functions deploy telegram-webhook --no-verify-jwt --project-ref "$PROJECT_REF"
+        # Function secrets (TELEGRAM_TOKEN, GROQ_API_KEY, v.v.) được đặt thẳng
+        # trong Supabase Dashboard -> Edge Functions -> Secrets, không qua bước
+        # này nữa.

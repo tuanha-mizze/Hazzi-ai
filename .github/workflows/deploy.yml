@@ -28,4 +28,4 @@ jobs:
         run: supabase db push --remote --yes
 
       - name: Deploy the webhook function
-        run: supabase functions deploy telegram-webhook --no-verify-jwt --project-ref "$PROJECT_REF"
+        run: supabase functions deploy telegram-webhook --no-verify-jwt --project-ref "$PROJECT_REF" --yes

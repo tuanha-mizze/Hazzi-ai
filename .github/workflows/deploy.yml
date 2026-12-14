@@ -25,7 +25,7 @@ jobs:
         run: supabase link --project-ref "$PROJECT_REF"
 
       - name: Push database schema
-        run: supabase db push --remote
+        run: supabase db push --remote --yes
 
       - name: Deploy the webhook function
         run: supabase functions deploy telegram-webhook --no-verify-jwt --project-ref "$PROJECT_REF"
